@@ -53,7 +53,7 @@ endef
 # Example:
 #   $(call require-args,dev|staging|prod,Usage: make deploy <env>)
 define require-args
-	@arg='$(subst ','"'"',$(FIRST_ARG))'; allowed='$(subst ','"'"',$(1))'; \
+	@arg=$(call _string-quote,$(FIRST_ARG)); allowed=$(call _string-quote,$(1)); \
 	if [ -z "$$arg" ] || ! printf '%s\n' "$$allowed" | tr '|' '\n' | grep -Fxq -- "$$arg"; then \
 		printf '$(RED)[ERROR]$(RESET) Invalid argument: $(YELLOW)%s$(RESET) (allowed: %s)\n' "$$arg" "$${allowed//|/ }"; \
 		printf '$(DIM)        %s$(RESET)\n' "$(2)"; \

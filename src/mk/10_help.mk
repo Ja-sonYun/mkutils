@@ -6,7 +6,7 @@ HELP_PROJECT_NAME ?= Project
 HELP_VERSION_FILE ?=
 HELP_VERSION      ?= $(if $(wildcard $(HELP_VERSION_FILE)),$(shell awk -F'[":=, \t]+' '/[Vv]ersion/ { \
 	for(i=1;i<=NF;i++) if($$i ~ /^[0-9]+\.[0-9]/) { print $$i; exit } \
-}' '$(subst ','"'"',$(HELP_VERSION_FILE))'))
+}' $(call _string-quote,$(HELP_VERSION_FILE))))
 HELP_WIDTH        ?= 20
 
 # Help AWK script (base64 encoded)

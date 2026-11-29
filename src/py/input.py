@@ -215,9 +215,10 @@ def select_ui(options, prompt, default):
 def select_multi_ui(options, prompt, defaults):
     parsed = parse_options(options)
     values = [o["value"] for o in parsed]
+    default_values = set(defaults or [])
+    selected = {i for i, value in enumerate(values) if value in default_values}
     if not sys.stdin.isatty():
-        return defaults if defaults else []
-    selected = set(i for i, v in enumerate(values) if v in set(defaults or []))
+        return [values[i] for i in sorted(selected)]
     idx, n = 0, len(parsed)
     w = TerminalWriter(sys.stderr)
 

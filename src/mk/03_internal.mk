@@ -10,6 +10,8 @@ TERM_WIDTH := $(shell tput cols || echo 80)
 
 COMMA := ,
 
+_string-quote = '$(subst ','"'"',$(1))'
+
 _FULL_LINE = printf '%*s' $(TERM_WIDTH) '' | tr ' '
 _TIME_CMD  := $(shell command -v python3 >/dev/null 2>&1 \
 	&& echo "python3 -c 'import time; print(time.time())'" \
@@ -48,4 +50,4 @@ _ESCAPE_AWK_B64 := __ESCAPE_AWK_B64__
 # Example:
 #   $(call escape,dq|backtick,packer build -var="name=test")
 #   $(call escape,backslash|dq,C:\Users\name)
-escape = $(shell _E='$(subst ','"'"',$(2))' sh -c "printf '%s' '$(_ESCAPE_AWK_B64)' | $(_B64_DEC) | awk -v opts='$(1)' -f -")
+escape = $(shell _E=$(call _string-quote,$(2)) sh -c "printf '%s' '$(_ESCAPE_AWK_B64)' | $(_B64_DEC) | awk -v opts='$(1)' -f -")

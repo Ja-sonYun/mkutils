@@ -10,7 +10,7 @@ _UTILS_PY_B64 := __UTILS_PY_B64__
 # Example:
 #   $(shell $(call select,dev|staging|prod,Select environment,dev))
 define select
-python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" select '$(1)' '$(2)' '$(3)'
+python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" select $(call _string-quote,$(1)) $(call _string-quote,$(2)) $(call _string-quote,$(3))
 endef
 
 # $(shell $(call select-multi,options,prompt,defaults))
@@ -18,7 +18,7 @@ endef
 # Example:
 #   $(shell $(call select-multi,base|dev|prod,Select sources,base|dev))
 define select-multi
-python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" select-multi '$(1)' '$(2)' '$(3)'
+python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" select-multi $(call _string-quote,$(1)) $(call _string-quote,$(2)) $(call _string-quote,$(3))
 endef
 
 # $(shell $(call input,prompt,default))
@@ -26,7 +26,7 @@ endef
 # Example:
 #   $(shell $(call input,Enter version,1.0.0))
 define input
-python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" input '$(1)' '$(2)'
+python3 -c "$$(printf '%s' '$(_UTILS_PY_B64)' | $(_B64_DEC))" input $(call _string-quote,$(1)) $(call _string-quote,$(2))
 endef
 
 # $(call require-input,value,hint)
