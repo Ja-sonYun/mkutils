@@ -9,6 +9,9 @@ HELP_VERSION      ?= $(if $(wildcard $(HELP_VERSION_FILE)),$(shell awk -F'[":=, 
 }' $(call _string-quote,$(HELP_VERSION_FILE))))
 HELP_WIDTH        ?= 20
 
+# Append $(call help-target-file,prefix,path) to HELP_TARGET_FILES to list a child Makefile.
+help-target-file = target_prefix=$(call _string-quote,$(1)) $(call _string-quote,$(2))
+
 # Help AWK script (base64 encoded)
 _HELP_AWK_B64 := __HELP_AWK_B64__
 
@@ -27,7 +30,7 @@ help: ## Show this help message
 		-v description="$$_help_description" \
 		-v examples="$$_help_examples" \
 		-v variables="$$_help_variables" \
-		$(MAKEFILE_LIST)
+		$(MAKEFILE_LIST) $(HELP_TARGET_FILES)
 
 .PHONY: version
 version: ## Show version information

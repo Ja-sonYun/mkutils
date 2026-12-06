@@ -20,8 +20,16 @@ BEGIN {
 	current_cat = ""
 }
 
+# A target_prefix argument before a child Makefile qualifies its target names and headings.
+FNR == 1 && target_prefix != "" {
+	current_cat = target_prefix
+}
+
 /^##@/ {
 	current_cat = substr($0, 5)
+	if (target_prefix != "") {
+		current_cat = target_prefix " / " current_cat
+	}
 	if (! (current_cat in cat_seen)) {
 		cat_seen[current_cat] = 1
 		cat_order[++cat_count] = current_cat
@@ -31,6 +39,9 @@ BEGIN {
 
 /^[a-zA-Z0-9_-]+:.*?## / {
 	target = $1
+	if (target_prefix != "") {
+		target = target_prefix "/" target
+	}
 	desc = $2
 	target_order[++target_count] = target
 	target_desc[target] = desc
